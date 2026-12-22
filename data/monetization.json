@@ -14,75 +14,75 @@
     "items": [
       {
         "id": "aff-shin-plush",
-        "title": "Gấu Bông Shin Cậu Bé Bút Chì Pijama Siêu Mềm (35cm–50cm)",
-        "price": "119.000đ",
-        "old_price": "185.000đ",
-        "badge": "🔥 Bán chạy",
+        "title": "Gấu Bông Shin Cậu Bé Bút Chì Cosplay Nhân Vật Hoạt Hình MIYU",
+        "price": "169.000đ",
+        "old_price": "229.000đ",
+        "badge": "🔥 Shopee Mall",
         "platform": "Shopee",
         "emoji": "🧸",
         "color": "#FFE4EE",
-        "image_url": "",
-        "url": "https://shopee.vn/search?keyword=gau%20bong%20shin%20cau%20be%20but%20chi"
+        "image_url": "assets/shop/shin_plush.webp",
+        "url": "https://s.shopee.vn/7fcMBVhOOS"
       },
       {
         "id": "aff-doraemon-lamp",
-        "title": "Đèn Ngủ Doraemon & Chuông Vàng Cảm Ứng Đổi Màu Dễ Thương",
-        "price": "89.000đ",
-        "old_price": "149.000đ",
-        "badge": "✨ Hot Trend",
+        "title": "Đèn Ngủ Silicon Doraemon Decor Dễ Thương KIDDIE CORNER",
+        "price": "138.500đ",
+        "old_price": "195.000đ",
+        "badge": "✨ Yêu thích+",
         "platform": "Shopee",
         "emoji": "🔔",
         "color": "#E0F2FE",
-        "image_url": "",
-        "url": "https://shopee.vn/search?keyword=den%20ngu%20doraemon"
+        "image_url": "assets/shop/doraemon_lamp.webp",
+        "url": "https://s.shopee.vn/1LiIdtGVjE"
       },
       {
         "id": "aff-shin-pajama",
-        "title": "Bộ Đồ Ngủ Pijama Họa Tiết Shin Hình Học Vải Lụa Mát Mịn",
-        "price": "145.000đ",
-        "old_price": "220.000đ",
-        "badge": "💖 Fan Shin",
+        "title": "Bộ Đồ Ngủ Pijama Crayon Shin-chan Tay Ngắn Quần Short Dễ Thương",
+        "price": "280.800đ",
+        "old_price": "360.000đ",
+        "badge": "💖 Shopee Mall",
         "platform": "Shopee",
         "emoji": "👕",
         "color": "#FEF9C3",
-        "image_url": "",
-        "url": "https://shopee.vn/search?keyword=bo%20do%20ngu%20pijama%20shin"
+        "image_url": "assets/shop/shin_pajama.webp",
+        "url": "https://s.shopee.vn/8AYcmTDsY9"
       },
       {
         "id": "aff-doraemon-figure",
-        "title": "Bộ 6 Mô Hình Figure Doraemon & Nobita Bảo Bối Thần Kỳ Để Bàn",
-        "price": "135.000đ",
-        "old_price": "210.000đ",
-        "badge": "🎁 Quà tặng",
+        "title": "Mô Hình Doraemon Happy Planet Chính Hãng ROCK Sưu Tầm Để Bàn",
+        "price": "349.000đ",
+        "old_price": "450.000đ",
+        "badge": "🎁 Shopee Mall",
         "platform": "Shopee",
         "emoji": "🤖",
         "color": "#EDE9FE",
-        "image_url": "",
-        "url": "https://shopee.vn/search?keyword=mo%20hinh%20doraemon%20figure"
+        "image_url": "assets/shop/doraemon_figure.webp",
+        "url": "https://s.shopee.vn/2gDgENgf8J"
       },
       {
         "id": "aff-manga-box",
-        "title": "Truyện Tranh Doraemon / Shin Cậu Bé Bút Chì NXB Kim Đồng Bản Mới",
-        "price": "22.000đ",
-        "old_price": "25.000đ",
+        "title": "Combo 6 Tập Truyện Màu Doraemon Kĩ Thuật Số — NXB Kim Đồng",
+        "price": "220.000đ",
+        "old_price": "255.000đ",
         "badge": "📚 Chính hãng",
         "platform": "Shopee",
         "emoji": "📖",
         "color": "#DCFCE7",
-        "image_url": "",
-        "url": "https://shopee.vn/search?keyword=truyen%20tranh%20doraemon%20kim%20dong"
+        "image_url": "assets/shop/doraemon_manga.webp",
+        "url": "https://s.shopee.vn/1gL92Yw60j"
       },
       {
         "id": "aff-snack-box",
-        "title": "Combo Bánh Gấu Chocobi Shin & Đồ Ăn Vặt Nhật Vừa Ăn Vừa Xem Phim",
-        "price": "65.000đ",
-        "old_price": "95.000đ",
-        "badge": "🍫 Ngon mê ly",
+        "title": "Bánh Snack Ngô Socola Hình Sao TOHATO Chocobi Shin Nhật Bản 25g",
+        "price": "50.013đ",
+        "old_price": "68.000đ",
+        "badge": "🍫 Shopee Mall",
         "platform": "Shopee",
         "emoji": "🍪",
         "color": "#FFEDD5",
-        "image_url": "",
-        "url": "https://shopee.vn/search?keyword=banh%20chocobi%20shin"
+        "image_url": "assets/shop/shin_chocobi.webp",
+        "url": "https://s.shopee.vn/1gL92aAbrf"
       }
     ]
   },
