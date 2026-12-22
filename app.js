@@ -3,9 +3,12 @@
   const STORAGE_FAVS = 'chx_favs_v1';
   const STORAGE_HISTORY = 'chx_history_v1';
   const STORAGE_LOCAL_OVERRIDE = 'chx_local_catalog_override_v1';
+  const STORAGE_MONET_OVERRIDE = 'chx_local_monetization_override_v1';
 
   const state = {
     catalog: null,
+    monetization: null,
+    articles: [],
     channelMap: {},
     heroVideos: [],
     heroIndex: 0,
@@ -157,8 +160,184 @@
     renderChannelsStrip();
     renderContinueWatching();
     applyFilters(true);
+    await loadMonetizationAndBlog();
     bindEvents();
     checkDeepLink();
+  }
+
+  // ==================== MONETIZATION & BLOG ====================
+  async function loadMonetizationAndBlog() {
+    try {
+      const [mRes, aRes] = await Promise.all([
+        fetch('data/monetization.json?v=' + Date.now()),
+        fetch('data/articles.json?v=' + Date.now()),
+      ]);
+      if (mRes.ok) state.monetization = await mRes.json();
+      if (aRes.ok) {
+        const aj = await aRes.json();
+        state.articles = aj.articles || [];
+      }
+    } catch (e) {
+      console.warn('Không tải được monetization/articles:', e);
+    }
+
+    const mOverride = loadJson(STORAGE_MONET_OVERRIDE, null);
+    if (mOverride && mOverride.affiliate) {
+      state.monetization = mOverride;
+    }
+
+    renderAffiliateShelf();
+    renderHomeBlog();
+    renderN2TApps();
+    setupDonateModal();
+    renderAdsenseSlots();
+  }
+
+  function renderAffiliateShelf() {
+    const aff = state.monetization?.affiliate;
+    const sec = $('affiliateSection');
+    if (!aff || !aff.enabled || !(aff.items || []).length) {
+      if (sec) sec.style.display = 'none';
+      return;
+    }
+    sec.style.display = 'block';
+    $('affHeading').textContent = aff.section_title || 'Góc Quà Tặng Shin & Doraemon';
+    $('affSubtitle').textContent = aff.section_subtitle || '';
+    $('affiliateGrid').innerHTML = aff.items
+      .map((item) => {
+        const thumbContent = item.image_url
+          ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
+          : `<span>${escapeHtml(item.emoji || '🎁')}</span>`;
+        return `
+          <article class="aff-card">
+            <div class="aff-top">
+              <div class="aff-thumb" style="background:${escapeHtml(item.color || '#FFF4F8')}">${thumbContent}</div>
+              <div style="min-width:0;">
+                ${item.badge ? `<span class="aff-badge">${escapeHtml(item.badge)}</span>` : ''}
+                <h3 class="aff-title">${escapeHtml(item.title)}</h3>
+              </div>
+            </div>
+            <div class="aff-bottom">
+              <div>
+                <span class="aff-price">${escapeHtml(item.price || 'Xem giá')}</span>
+                ${item.old_price ? `<span class="aff-old-price">${escapeHtml(item.old_price)}</span>` : ''}
+              </div>
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener sponsored nofollow" class="btn-shopee">
+                🛒 Mua Trên ${escapeHtml(item.platform || 'Shopee')}
+              </a>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function renderHomeBlog() {
+    const grid = $('homeBlogGrid');
+    if (!grid || !state.articles.length) return;
+    grid.innerHTML = state.articles
+      .slice(0, 3)
+      .map(
+        (a) => `
+        <a href="blog.html#post=${encodeURIComponent(a.id)}" class="blog-card">
+          ${
+            a.related_video_id
+              ? `<div class="blog-thumb-wrap"><img src="${makeThumbUrl(a.related_video_id)}" alt="${escapeHtml(a.title)}" loading="lazy" /><span class="badge-new">${escapeHtml(a.category)}</span></div>`
+              : ''
+          }
+          <div class="blog-card-body">
+            <div style="font-size:0.76rem;color:#64748B;font-weight:700;">📅 ${escapeHtml(a.date)} • ⏱️ ${escapeHtml(a.read_time)}</div>
+            <h3 style="font-size:1rem;line-height:1.35;color:#1E293B;">${escapeHtml(a.title)}</h3>
+            <p style="font-size:0.84rem;color:#475569;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(a.excerpt)}</p>
+            <span style="color:#FF4D8D;font-weight:800;font-size:0.84rem;margin-top:auto;">Đọc bài viết →</span>
+          </div>
+        </a>
+      `
+      )
+      .join('');
+  }
+
+  function renderN2TApps() {
+    const apps = state.monetization?.n2t_apps;
+    const sec = $('n2tAppsSection');
+    if (!apps || !apps.enabled || !(apps.items || []).length) {
+      if (sec) sec.style.display = 'none';
+      return;
+    }
+    sec.style.display = 'block';
+    $('appsHeading').textContent = apps.section_title || 'Game & Ứng Dụng Miễn Phí N2T Studio';
+    $('appsSubtitle').textContent = apps.section_subtitle || '';
+    if (apps.store_hub_url) $('appsHubLink').href = apps.store_hub_url;
+
+    $('n2tAppsGrid').innerHTML = apps.items
+      .map(
+        (app) => `
+        <article class="n2t-app-card">
+          <div class="n2t-app-head">
+            <img src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)}" class="n2t-app-icon" loading="lazy" />
+            <div style="min-width:0;">
+              <div class="n2t-app-name">${escapeHtml(app.name)}</div>
+              <span class="n2t-app-tag">${escapeHtml(app.tag || 'Android')}</span>
+            </div>
+          </div>
+          <p class="n2t-app-desc">${escapeHtml(app.desc || '')}</p>
+          <a href="${escapeHtml(app.url || apps.store_hub_url)}" target="_blank" rel="noopener" class="btn-app-get">📲 Xem & Tải Miễn Phí</a>
+        </article>
+      `
+      )
+      .join('');
+  }
+
+  function setupDonateModal() {
+    const d = state.monetization?.donate;
+    const openBtn = $('openDonateBtn');
+    if (!d || !d.enabled) {
+      if (openBtn) openBtn.style.display = 'none';
+      return;
+    }
+    $('donateTitle').textContent = d.title || '🧋 Mời Chị Heo Xinh 1 Ly Trà Sữa!';
+    $('donateMsg').textContent = d.message || '';
+
+    const qrWrap = $('donateQrWrap');
+    const infoEl = $('donateBankInfo');
+    const copyBtn = $('copyBankAccBtn');
+
+    if (d.bank_id && d.account_no) {
+      const qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(d.bank_id)}-${encodeURIComponent(d.account_no)}-compact2.png?amount=${encodeURIComponent(d.default_amount || 30000)}&addInfo=${encodeURIComponent(d.note || 'Ung ho Chi Heo Xinh')}&accountName=${encodeURIComponent(d.account_name || '')}`;
+      qrWrap.innerHTML = `<img src="${qrUrl}" alt="Mã VietQR Ủng Hộ" style="width:100%;border-radius:12px;" />`;
+      infoEl.innerHTML = `${escapeHtml(d.bank_name || d.bank_id)} • STK: <span style="color:#EE4D2D;">${escapeHtml(d.account_no)}</span><br/>Chủ TK: ${escapeHtml(d.account_name || '')}${d.momo_phone ? `<br/>MoMo: ${escapeHtml(d.momo_phone)}` : ''}`;
+      copyBtn.style.display = 'inline-flex';
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(d.account_no);
+          showToast('📋 Đã sao chép số tài khoản ủng hộ!');
+        } catch {
+          showToast('STK: ' + d.account_no);
+        }
+      };
+    } else {
+      qrWrap.innerHTML = `<div style="padding:18px 8px;color:#475569;font-size:0.86rem;">💖 Bạn có thể ủng hộ miễn phí bằng cách bấm <strong>Đăng Ký Kênh YouTube</strong>, thả <strong>Like</strong> video và mua sắm qua <strong>Góc Quà Shin & Doraemon</strong>!<br/><br/><span style="font-size:0.78rem;color:#64748B;">(Chủ web có thể nhập Mã Ngân Hàng + STK trong <strong>Quản lý → Tab Kiếm Tiền</strong> để tự hiện mã VietQR tại đây)</span></div>`;
+      infoEl.textContent = d.momo_phone ? `MoMo: ${d.momo_phone}` : `Liên hệ tài trợ: ${d.contact_email || 'admin@chiheoxinh.com'}`;
+      copyBtn.style.display = 'none';
+    }
+  }
+
+  function renderAdsenseSlots() {
+    const ad = state.monetization?.adsense;
+    const slotEl = $('adsenseMidSlot');
+    if (!ad || !ad.slots_enabled || !ad.client_id || !ad.slot_mid_feed || !slotEl) return;
+    slotEl.classList.add('active');
+    slotEl.innerHTML = `
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="${escapeHtml(ad.client_id)}"
+           data-ad-slot="${escapeHtml(ad.slot_mid_feed)}"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    `;
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch {}
   }
 
   // ==================== HERO ====================
@@ -560,9 +739,38 @@
 
     updateModalFavBtn();
     renderUpNext(v);
+    renderModalAffiliateBar();
 
     $('theaterModal').classList.add('open');
     document.body.style.overflow = 'hidden';
+  }
+
+  function renderModalAffiliateBar() {
+    const bar = $('modalAffBar');
+    const items = state.monetization?.affiliate?.items || [];
+    if (!bar || !items.length || !state.monetization?.affiliate?.enabled) {
+      if (bar) bar.style.display = 'none';
+      return;
+    }
+    const pick = items[Math.floor(Math.random() * items.length)];
+    bar.style.display = 'flex';
+    bar.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+        <span style="font-size:1.55rem;">${escapeHtml(pick.emoji || '🎁')}</span>
+        <div style="min-width:0;">
+          <div style="font-size:0.74rem;font-weight:800;color:#EA580C;">GỢI Ý QUÀ FAN SHIN & DORAEMON • ${escapeHtml(pick.price || '')}</div>
+          <div style="font-size:0.84rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(pick.title)}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a href="${escapeHtml(pick.url)}" target="_blank" rel="noopener sponsored nofollow" class="btn-shopee">🛒 Xem Shopee</a>
+        <button type="button" id="modalInlineDonateBtn" class="tool-btn" style="background:#FFEDD5;color:#9A3412;">🧋 Mời trà sữa</button>
+      </div>
+    `;
+    const inlineDonate = $('modalInlineDonateBtn');
+    if (inlineDonate) {
+      inlineDonate.addEventListener('click', () => $('donateModal').classList.add('open'));
+    }
   }
 
   function updateModalFavBtn() {
@@ -739,10 +947,25 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && $('theaterModal').classList.contains('open')) {
-        closeTheater();
+      if (e.key === 'Escape') {
+        if ($('donateModal')?.classList.contains('open')) {
+          $('donateModal').classList.remove('open');
+        } else if ($('theaterModal').classList.contains('open')) {
+          closeTheater();
+        }
       }
     });
+
+    const openDonate = $('openDonateBtn');
+    if (openDonate) openDonate.addEventListener('click', () => $('donateModal').classList.add('open'));
+    const closeDonate = $('closeDonateBtn');
+    if (closeDonate) closeDonate.addEventListener('click', () => $('donateModal').classList.remove('open'));
+    const donateModal = $('donateModal');
+    if (donateModal) {
+      donateModal.addEventListener('click', (e) => {
+        if (e.target === donateModal) donateModal.classList.remove('open');
+      });
+    }
     window.addEventListener('hashchange', checkDeepLink);
   }
 

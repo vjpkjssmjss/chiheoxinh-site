@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Góc Review & Bài Viết Hoạt Hình — chiheoxinh.com</title>
+  <meta name="description" content="Đọc bài tóm tắt, phân tích thú vị về thế giới Shin - Cậu Bé Bút Chì, Doraemon và hướng dẫn xem phim trọn bộ tại chiheoxinh.com." />
+  <link rel="canonical" href="https://chiheoxinh.com/blog.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2410838578391190" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="favicon.svg" alt="Logo Chị Heo Xinh" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">Chị Heo Xinh</span>
+          <span class="brand-sub">GÓC REVIEW & TÓM TẮT HOẠT HÌNH</span>
+        </div>
+      </a>
+      <nav class="header-actions" style="margin-left:auto;">
+        <a href="index.html" class="nav-pill">🎬 Kho Phim</a>
+        <a href="blog.html" class="nav-pill active">📖 Bài Viết</a>
+        <a href="about.html" class="nav-pill">✨ Giới Thiệu</a>
+        <a href="contact.html" class="nav-pill">✉️ Liên Hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:26px;padding-bottom:40px;">
+    <section class="page-hero">
+      <span class="badge-hot" style="margin-bottom:10px;">📖 TẠP CHÍ HOẠT HÌNH CHIHEOXINH.COM</span>
+      <h1 style="font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;margin-bottom:8px;">Góc Review, Phân Tích & Tóm Tắt Tập Phim Shin – Doraemon</h1>
+      <p style="font-size:0.96rem;opacity:0.95;max-width:740px;">
+        Nơi chia sẻ những bài viết tuyển chọn, phân tích nhân vật, danh sách tập phim xem khi ăn cơm hay nhất và câu chuyện hậu trường thú vị về Shin Cậu Bé Bút Chì cùng Doraemon.
+      </p>
+    </section>
+
+    <section id="articleReader" class="article-reader" style="display:none;"></section>
+
+    <section class="blog-grid" id="blogList"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 chiheoxinh.com — Hệ Thống Kênh Hoạt Hình Chị Heo Xinh.</span>
+        <div class="footer-legal-links">
+          <a href="index.html">Trang chủ</a>
+          <a href="about.html">Giới thiệu</a>
+          <a href="privacy.html">Chính sách bảo mật</a>
+          <a href="terms.html">Điều khoản</a>
+          <a href="contact.html">Liên hệ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async () => {
+      const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      const res = await fetch('data/articles.json?v=' + Date.now());
+      const data = await res.json();
+      const articles = data.articles || [];
+      const listEl = document.getElementById('blogList');
+      const readerEl = document.getElementById('articleReader');
+
+      function openArticle(id) {
+        const a = articles.find((x) => x.id === id);
+        if (!a) return;
+        history.replaceState(null, '', '#post=' + a.id);
+        readerEl.style.display = 'block';
+        readerEl.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <span class="card-ch-tag" style="background:#0EA5E9;font-size:0.8rem;padding:4px 12px;">${esc(a.category)} • ${esc(a.date)} • ${esc(a.read_time)}</span>
+            <button type="button" id="closeArticleBtn" class="nav-pill">✕ Đóng bài viết</button>
+          </div>
+          <h2 style="font-size:clamp(1.45rem,2.4vw,2rem);margin-bottom:14px;color:#0F172A;">${esc(a.title)}</h2>
+          <div style="display:flex;flex-direction:column;gap:14px;font-size:0.98rem;line-height:1.78;color:#334155;">
+            ${(a.content || []).map((p) => `<p>${esc(p)}</p>`).join('')}
+          </div>
+          ${a.related_video_id ? `
+            <div style="margin-top:22px;padding:16px;border-radius:18px;background:#FFF4F8;border:2px solid #FBCFE8;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:800;color:#9D174D;">🎬 Xem ngay tập phim liên quan đến bài viết này!</div>
+                <div style="font-size:0.84rem;color:#64748B;">Phát trực tiếp trên trình phát YouTube chuẩn HD tại chiheoxinh.com</div>
+              </div>
+              <a href="index.html#watch=${esc(a.related_video_id)}" class="btn-play-hero" style="padding:10px 20px;font-size:0.96rem;">▶ Xem Phim Ngay</a>
+            </div>
+          ` : ''}
+        `;
+        document.getElementById('closeArticleBtn').addEventListener('click', () => {
+          readerEl.style.display = 'none';
+          history.replaceState(null, '', 'blog.html');
+        });
+        readerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      listEl.innerHTML = articles.map((a) => `
+        <article class="blog-card" data-id="${esc(a.id)}">
+          ${a.related_video_id ? `
+            <div class="blog-thumb-wrap">
+              <img src="https://i.ytimg.com/vi/${esc(a.related_video_id)}/hqdefault.jpg" alt="${esc(a.title)}" loading="lazy" />
+              <span class="badge-new">${esc(a.category)}</span>
+            </div>
+          ` : ''}
+          <div class="blog-card-body">
+            <div style="font-size:0.78rem;color:#64748B;font-weight:700;">📅 ${esc(a.date)} • ⏱️ ${esc(a.read_time)}</div>
+            <h3 style="font-size:1.12rem;line-height:1.35;color:#1E293B;">${esc(a.title)}</h3>
+            <p style="font-size:0.88rem;color:#475569;">${esc(a.excerpt)}</p>
+            <div style="margin-top:auto;padding-top:8px;">
+              <span style="color:#FF4D8D;font-weight:800;font-size:0.88rem;">Đọc chi tiết →</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      listEl.querySelectorAll('.blog-card').forEach((card) => {
+        card.addEventListener('click', () => openArticle(card.dataset.id));
+      });
+
+      const m = location.hash.match(/^#post=([a-z0-9-]+)/i);
+      if (m) openArticle(m[1]);
+    })();
+  </script>
+</body>
+</html>

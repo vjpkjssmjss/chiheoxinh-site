@@ -255,17 +255,31 @@ def fetch_oembed_title(video_id: str) -> str:
 
 def build_sitemap(domain: str, updated_iso: str, videos: list[dict]) -> str:
     date_only = updated_iso[:10]
+    pages = [
+        ("", "daily", "1.0"),
+        ("blog.html", "weekly", "0.8"),
+        ("about.html", "monthly", "0.6"),
+        ("privacy.html", "monthly", "0.5"),
+        ("terms.html", "monthly", "0.5"),
+        ("contact.html", "monthly", "0.6"),
+    ]
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        "  <url>",
-        f"    <loc>https://{domain}/</loc>",
-        f"    <lastmod>{date_only}</lastmod>",
-        "    <changefreq>daily</changefreq>",
-        "    <priority>1.0</priority>",
-        "  </url>",
-        "</urlset>",
     ]
+    for path, freq, prio in pages:
+        loc = f"https://{domain}/{path}"
+        lines.extend(
+            [
+                "  <url>",
+                f"    <loc>{loc}</loc>",
+                f"    <lastmod>{date_only}</lastmod>",
+                f"    <changefreq>{freq}</changefreq>",
+                f"    <priority>{prio}</priority>",
+                "  </url>",
+            ]
+        )
+    lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
 

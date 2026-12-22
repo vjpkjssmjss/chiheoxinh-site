@@ -102,6 +102,7 @@
         <div class="btn-row" style="margin-top:0;">
           <button type="button" id="btnPreviewHome" class="btn-sun">👁️ Lưu Xem Trước Trang Chủ</button>
           <button type="button" id="btnDownloadCatalog" class="btn-sky">⬇️ Tải catalog.json</button>
+          <button type="button" id="btnDownloadMonet" class="btn-sky" style="background:#EE4D2D;">⬇️ Tải monetization.json</button>
           <button type="button" id="btnDownloadChannels" class="btn-ghost">⬇️ Tải channels.json</button>
           <button type="button" id="btnResetDraft" class="btn-ghost">↺ Hoàn tác bản nháp</button>
         </div>
@@ -216,6 +217,98 @@
       </div>
     </div>
 
+    <!-- MONETIZATION PANEL: SHOPEE AFFILIATE + VIETQR + ADSENSE -->
+    <section class="panel" style="margin-bottom:22px;border-color:#FED7AA;background:linear-gradient(125deg,#FFFFFF 0%,#FFF7ED 100%);">
+      <h2>💰 Quản Lý Kiếm Tiền (Shopee Affiliate • VietQR Ủng Hộ • Google AdSense)</h2>
+      <div class="admin-grid" style="margin-bottom:14px;">
+        <div>
+          <h3 style="font-size:1.02rem;color:#EA580C;margin-bottom:10px;">🛒 Thêm / Cập Nhật Quà Shopee Affiliate</h3>
+          <div class="field">
+            <label for="affTitleIn">Tên sản phẩm</label>
+            <input type="text" id="affTitleIn" placeholder="VD: Gấu bông Shin Bút Chì 45cm siêu mềm" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div class="field">
+              <label for="affPriceIn">Giá bán</label>
+              <input type="text" id="affPriceIn" placeholder="119.000đ" />
+            </div>
+            <div class="field">
+              <label for="affOldPriceIn">Giá gốc (gạch ngang)</label>
+              <input type="text" id="affOldPriceIn" placeholder="185.000đ" />
+            </div>
+            <div class="field">
+              <label for="affBadgeIn">Nhãn nổi bật</label>
+              <input type="text" id="affBadgeIn" placeholder="🔥 Bán chạy" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="affUrlIn">Link Affiliate Shopee / TikTok Shop của bạn (s.shopee.vn/...)</label>
+            <input type="url" id="affUrlIn" placeholder="https://s.shopee.vn/..." />
+          </div>
+          <div class="field">
+            <label for="affImgIn">Link ảnh sản phẩm (bỏ trống sẽ hiện icon emoji dễ thương)</label>
+            <input type="url" id="affImgIn" placeholder="https://..." />
+          </div>
+          <button type="button" id="btnAddAff" class="btn-primary" style="background:#EE4D2D;">+ Thêm Sản Phẩm Affiliate</button>
+        </div>
+
+        <div>
+          <h3 style="font-size:1.02rem;color:#0284C7;margin-bottom:10px;">🧋 Cấu Hình VietQR Ủng Hộ & Google AdSense</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="field">
+              <label for="donBankId">Mã ngân hàng VietQR (VD: MB, VCB, TCB, BIDV, ACB)</label>
+              <input type="text" id="donBankId" placeholder="MB" />
+            </div>
+            <div class="field">
+              <label for="donAccNo">Số tài khoản nhận ủng hộ</label>
+              <input type="text" id="donAccNo" placeholder="0123456789" />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="field">
+              <label for="donAccName">Tên chủ tài khoản</label>
+              <input type="text" id="donAccName" placeholder="NGUYEN THI HUYEN" />
+            </div>
+            <div class="field">
+              <label for="donMomo">Số MoMo (tùy chọn)</label>
+              <input type="text" id="donMomo" placeholder="09..." />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="field">
+              <label for="adsClientIn">Google AdSense Client ID</label>
+              <input type="text" id="adsClientIn" placeholder="ca-pub-2410838578391190" />
+            </div>
+            <div class="field">
+              <label for="adsSlotIn">AdSense Mid-Feed Slot ID (khi đã duyệt)</label>
+              <input type="text" id="adsSlotIn" placeholder="1234567890" />
+            </div>
+          </div>
+          <div class="field">
+            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="adsEnableSlot" style="width:auto;" />
+              Bật hiển thị khung quảng cáo AdSense giữa trang
+            </label>
+          </div>
+          <button type="button" id="btnSaveMonetSettings" class="btn-sky">💾 Lưu Cài Đặt VietQR & AdSense</button>
+        </div>
+      </div>
+
+      <div class="video-table-wrap" style="max-height:240px;">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>Sản phẩm Shopee Affiliate</th>
+              <th>Giá</th>
+              <th>Link Affiliate</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="admAffTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- VIDEO LIST TABLE -->
     <section class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
@@ -244,11 +337,13 @@
   <script>
     (() => {
       const STORAGE_OVERRIDE = 'chx_local_catalog_override_v1';
+      const STORAGE_MONET_OVERRIDE = 'chx_local_monetization_override_v1';
       const STORAGE_GH = 'chx_gh_publish_cfg_v1';
       const $ = (id) => document.getElementById(id);
 
       let catalog = null;
       let channelsCfg = null;
+      let monetCfg = null;
 
       function toast(msg) {
         const el = $('toast');
@@ -270,12 +365,14 @@
       }
 
       async function loadData() {
-        const [catRes, chRes] = await Promise.all([
+        const [catRes, chRes, mRes] = await Promise.all([
           fetch('data/catalog.json?v=' + Date.now()),
           fetch('data/channels.json?v=' + Date.now()),
+          fetch('data/monetization.json?v=' + Date.now()),
         ]);
         catalog = await catRes.json();
         channelsCfg = await chRes.json();
+        monetCfg = await mRes.json();
 
         const saved = localStorage.getItem(STORAGE_OVERRIDE);
         if (saved) {
@@ -287,12 +384,58 @@
             }
           } catch {}
         }
+        const savedMonet = localStorage.getItem(STORAGE_MONET_OVERRIDE);
+        if (savedMonet) {
+          try {
+            const parsedM = JSON.parse(savedMonet);
+            if (parsedM && parsedM.affiliate) monetCfg = parsedM;
+          } catch {}
+        }
 
         const ghCfg = JSON.parse(localStorage.getItem(STORAGE_GH) || '{}');
         if (ghCfg.repo) $('ghRepoInput').value = ghCfg.repo;
         if (ghCfg.token) $('ghTokenInput').value = ghCfg.token;
 
+        fillMonetForm();
         refreshUI();
+      }
+
+      function fillMonetForm() {
+        if (!monetCfg) return;
+        const d = monetCfg.donate || {};
+        const a = monetCfg.adsense || {};
+        $('donBankId').value = d.bank_id || '';
+        $('donAccNo').value = d.account_no || '';
+        $('donAccName').value = d.account_name || '';
+        $('donMomo').value = d.momo_phone || '';
+        $('adsClientIn').value = a.client_id || '';
+        $('adsSlotIn').value = a.slot_mid_feed || '';
+        $('adsEnableSlot').checked = Boolean(a.slots_enabled);
+        renderAffTable();
+      }
+
+      function renderAffTable() {
+        const items = monetCfg?.affiliate?.items || [];
+        $('admAffTbody').innerHTML = items
+          .map(
+            (it, idx) => `
+          <tr>
+            <td><strong>${esc(it.emoji || '🎁')} ${esc(it.title)}</strong></td>
+            <td>${esc(it.price || '')}</td>
+            <td style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><a href="${esc(it.url)}" target="_blank" style="color:#0EA5E9;">${esc(it.url)}</a></td>
+            <td><button type="button" class="mini-act mini-del" data-del-aff="${idx}">Xóa</button></td>
+          </tr>
+        `
+          )
+          .join('');
+        $('admAffTbody').querySelectorAll('[data-del-aff]').forEach((b) => {
+          b.addEventListener('click', () => {
+            monetCfg.affiliate.items.splice(Number(b.dataset.delAff), 1);
+            localStorage.setItem(STORAGE_MONET_OVERRIDE, JSON.stringify(monetCfg));
+            renderAffTable();
+            toast('🗑️ Đã xóa sản phẩm Affiliate');
+          });
+        });
       }
 
       function refreshUI() {
@@ -480,13 +623,56 @@
         toast('⬇️ Đã tải catalog.json!');
       });
 
+      $('btnDownloadMonet').addEventListener('click', () => {
+        downloadJson('monetization.json', monetCfg);
+        toast('⬇️ Đã tải monetization.json!');
+      });
+
       $('btnDownloadChannels').addEventListener('click', () => {
         downloadJson('channels.json', channelsCfg);
         toast('⬇️ Đã tải channels.json!');
       });
 
+      $('btnAddAff').addEventListener('click', () => {
+        const title = $('affTitleIn').value.trim();
+        const url = $('affUrlIn').value.trim();
+        if (!title || !url) return toast('⚠️ Hãy nhập Tên sản phẩm và Link Affiliate Shopee!');
+        monetCfg.affiliate.items.unshift({
+          id: 'aff-' + Date.now(),
+          title,
+          price: $('affPriceIn').value.trim() || 'Xem giá',
+          old_price: $('affOldPriceIn').value.trim(),
+          badge: $('affBadgeIn').value.trim() || '🔥 Gợi ý',
+          platform: url.includes('tiktok') ? 'TikTok' : 'Shopee',
+          emoji: '🎁',
+          color: '#FFF4F8',
+          image_url: $('affImgIn').value.trim(),
+          url,
+        });
+        localStorage.setItem(STORAGE_MONET_OVERRIDE, JSON.stringify(monetCfg));
+        renderAffTable();
+        $('affTitleIn').value = '';
+        $('affUrlIn').value = '';
+        $('affImgIn').value = '';
+        toast('🎉 Đã thêm sản phẩm Affiliate vào Góc Quà Tặng!');
+      });
+
+      $('btnSaveMonetSettings').addEventListener('click', () => {
+        monetCfg.donate.bank_id = $('donBankId').value.trim().toUpperCase();
+        monetCfg.donate.bank_name = monetCfg.donate.bank_id || 'Ngân hàng';
+        monetCfg.donate.account_no = $('donAccNo').value.trim();
+        monetCfg.donate.account_name = $('donAccName').value.trim().toUpperCase();
+        monetCfg.donate.momo_phone = $('donMomo').value.trim();
+        monetCfg.adsense.client_id = $('adsClientIn').value.trim();
+        monetCfg.adsense.slot_mid_feed = $('adsSlotIn').value.trim();
+        monetCfg.adsense.slots_enabled = $('adsEnableSlot').checked;
+        localStorage.setItem(STORAGE_MONET_OVERRIDE, JSON.stringify(monetCfg));
+        toast('💾 Đã lưu cài đặt VietQR & AdSense (bấm Xem Trước hoặc Xuất Bản lên GitHub)!');
+      });
+
       $('btnResetDraft').addEventListener('click', () => {
         localStorage.removeItem(STORAGE_OVERRIDE);
+        localStorage.removeItem(STORAGE_MONET_OVERRIDE);
         toast('↺ Đã xóa bản nháp cục bộ, đang tải lại bản gốc...');
         setTimeout(() => location.reload(), 500);
       });
@@ -530,7 +716,9 @@
         try {
           await pushFileToGithub(repo, token, 'data/catalog.json', JSON.stringify(catalog), 'Cập nhật danh sách tập phim từ Trang Quản Trị');
           await pushFileToGithub(repo, token, 'data/channels.json', JSON.stringify(channelsCfg, null, 2), 'Cập nhật cấu hình kênh từ Trang Quản Trị');
+          await pushFileToGithub(repo, token, 'data/monetization.json', JSON.stringify(monetCfg, null, 2), 'Cập nhật cấu hình kiếm tiền từ Trang Quản Trị');
           localStorage.removeItem(STORAGE_OVERRIDE);
+          localStorage.removeItem(STORAGE_MONET_OVERRIDE);
           toast('🎉 Đã xuất bản thành công! chiheoxinh.com sẽ tự cập nhật sau ~1 phút.');
         } catch (err) {
           toast('❌ Lỗi xuất bản: ' + err.message);

@@ -10,7 +10,9 @@
   <meta property="og:description" content="Xem nhanh hàng trăm tập Review Shin - Cậu Bé Bút Chì, Doraemon, Tập Tổng Hợp Để Ăn Cơm mới nhất từ toàn bộ hệ thống kênh YouTube Chị Heo Xinh." />
   <meta property="og:url" content="https://chiheoxinh.com/" />
   <meta name="theme-color" content="#0EA5E9" />
+  <link rel="canonical" href="https://chiheoxinh.com/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2410838578391190" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -43,12 +45,20 @@
       </div>
 
       <nav class="header-actions" aria-label="Điều hướng nhanh">
+        <a href="blog.html" class="nav-pill" title="Đọc bài viết review & tóm tắt tập phim">
+          <span>📖</span>
+          <span class="hide-xs">Bài viết</span>
+        </a>
         <button type="button" id="favFilterBtn" class="nav-pill" title="Xem tập đã lưu yêu thích">
           <span>♥</span>
           <span class="hide-xs">Yêu thích</span>
           <span class="count-badge" id="favCountBadge">0</span>
         </button>
-        <a href="admin.html" class="nav-pill admin-btn" title="Quản lý & thêm tập phim mới">
+        <button type="button" id="openDonateBtn" class="nav-pill donate-btn" title="Ủng hộ đội ngũ Chị Heo Xinh">
+          <span>🧋</span>
+          <span class="hide-xs">Ủng hộ</span>
+        </button>
+        <a href="admin.html" class="nav-pill admin-btn" title="Quản lý tập phim & kiếm tiền">
           <span>⚙️</span>
           <span class="hide-xs">Quản lý</span>
         </a>
@@ -182,6 +192,49 @@
         </button>
       </div>
     </section>
+
+    <!-- ADSENSE SLOT (Tự hiện khi bật trong Trang Quản Trị) -->
+    <div id="adsenseMidSlot" class="adsense-slot-wrap"></div>
+
+    <!-- SHOPEE AFFILIATE SHELF -->
+    <section class="section-block" id="affiliateSection" style="display:none;" aria-label="Góc quà tặng Shin và Doraemon">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="emoji-badge">🎁</span>
+          <span id="affHeading">Góc Quà Tặng Shin & Doraemon Siêu Cưng</span>
+        </h2>
+        <span style="font-size:0.78rem;font-weight:700;color:#EA580C;background:#FFF7ED;padding:4px 12px;border-radius:99px;border:1px solid #FED7AA;">✨ Link Shopee Chính Hãng</span>
+      </div>
+      <p class="section-sub" id="affSubtitle"></p>
+      <div class="affiliate-grid" id="affiliateGrid"></div>
+    </section>
+
+    <!-- BLOG & REVIEW HIGHLIGHTS (Chuẩn nội dung giá trị cao cho SEO & AdSense) -->
+    <section class="section-block" id="blogSection" aria-label="Bài viết và tóm tắt tập phim">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="emoji-badge">📖</span>
+          Góc Review & Tóm Tắt Tập Phim Hay
+        </h2>
+        <a href="blog.html" class="nav-pill">Xem tất cả bài viết →</a>
+      </div>
+      <div class="blog-grid" id="homeBlogGrid"></div>
+    </section>
+
+    <!-- N2T STUDIO APPS CROSS-PROMO -->
+    <section class="section-block" id="n2tAppsSection" style="display:none;" aria-label="Game và ứng dụng miễn phí N2T Studio">
+      <div class="apps-banner-box">
+        <div class="section-head" style="margin-bottom:8px;">
+          <h2 class="section-title">
+            <span class="emoji-badge">🎮</span>
+            <span id="appsHeading">Game & Ứng Dụng Giải Trí Miễn Phí N2T Studio</span>
+          </h2>
+          <a id="appsHubLink" href="https://n2tvn.com/#catalog" target="_blank" rel="noopener" class="nav-pill" style="background:#FFFFFF;border-color:#BAE6FD;">Khám phá toàn bộ kho N2T →</a>
+        </div>
+        <p class="section-sub" id="appsSubtitle"></p>
+        <div class="apps-grid" id="n2tAppsGrid"></div>
+      </div>
+    </section>
   </main>
 
   <!-- THEATER WATCH MODAL -->
@@ -209,6 +262,7 @@
             </div>
           </div>
           <p id="theaterDesc" style="font-size:0.86rem;color:#64748B;white-space:pre-line;"></p>
+          <div id="modalAffBar" class="modal-aff-bar" style="display:none;"></div>
         </div>
       </div>
 
@@ -219,6 +273,21 @@
         </div>
         <div class="upnext-list" id="upnextList"></div>
       </aside>
+    </div>
+  </div>
+
+  <!-- DONATE MODAL -->
+  <div class="modal-backdrop" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="donate-dialog">
+      <button type="button" id="closeDonateBtn" class="close-modal-btn" style="position:absolute;top:14px;right:14px;" title="Đóng">✕</button>
+      <h2 id="donateTitle" style="font-size:1.45rem;color:#9A3412;margin-bottom:8px;">🧋 Mời Chị Heo Xinh 1 Ly Trà Sữa!</h2>
+      <p id="donateMsg" style="font-size:0.88rem;color:#475569;"></p>
+      <div id="donateQrWrap" class="qr-frame"></div>
+      <div id="donateBankInfo" style="font-size:0.86rem;color:#1E293B;font-weight:700;margin-bottom:12px;"></div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="copyBankAccBtn" class="btn-play-hero" style="padding:9px 18px;font-size:0.9rem;display:none;">📋 Copy Số Tài Khoản</button>
+        <a href="contact.html" class="nav-pill">🤝 Hợp tác / Tài trợ</a>
+      </div>
     </div>
   </div>
 
@@ -253,7 +322,15 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 chiheoxinh.com — Hệ Thống Kênh Hoạt Hình Chị Heo Xinh.</span>
-        <a href="admin.html" style="color:#FACC15;font-weight:700;">⚙️ Trang Quản Trị Kênh & Tập Phim</a>
+        <div class="footer-legal-links">
+          <a href="blog.html">Bài viết</a>
+          <a href="about.html">Giới thiệu</a>
+          <a href="privacy.html">Chính sách bảo mật</a>
+          <a href="terms.html">Điều khoản</a>
+          <a href="contact.html">Liên hệ</a>
+          <a href="ads.txt">ads.txt</a>
+          <a href="admin.html" style="color:#FACC15;font-weight:700;">⚙️ Quản trị</a>
+        </div>
       </div>
     </div>
   </footer>

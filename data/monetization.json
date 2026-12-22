@@ -1,0 +1,139 @@
+{
+  "adsense": {
+    "client_id": "ca-pub-2410838578391190",
+    "auto_ads_enabled": true,
+    "slots_enabled": false,
+    "slot_top_banner": "",
+    "slot_mid_feed": "",
+    "slot_modal_bottom": ""
+  },
+  "affiliate": {
+    "enabled": true,
+    "section_title": "Góc Quà Tặng Shin & Doraemon Siêu Cưng",
+    "section_subtitle": "Tổng hợp phụ kiện, gấu bông, mô hình & truyện tranh chính hãng dành riêng cho fan Chị Heo Xinh — đặt mua nhanh trên Shopee!",
+    "items": [
+      {
+        "id": "aff-shin-plush",
+        "title": "Gấu Bông Shin Cậu Bé Bút Chì Pijama Siêu Mềm (35cm–50cm)",
+        "price": "119.000đ",
+        "old_price": "185.000đ",
+        "badge": "🔥 Bán chạy",
+        "platform": "Shopee",
+        "emoji": "🧸",
+        "color": "#FFE4EE",
+        "image_url": "",
+        "url": "https://shopee.vn/search?keyword=gau%20bong%20shin%20cau%20be%20but%20chi"
+      },
+      {
+        "id": "aff-doraemon-lamp",
+        "title": "Đèn Ngủ Doraemon & Chuông Vàng Cảm Ứng Đổi Màu Dễ Thương",
+        "price": "89.000đ",
+        "old_price": "149.000đ",
+        "badge": "✨ Hot Trend",
+        "platform": "Shopee",
+        "emoji": "🔔",
+        "color": "#E0F2FE",
+        "image_url": "",
+        "url": "https://shopee.vn/search?keyword=den%20ngu%20doraemon"
+      },
+      {
+        "id": "aff-shin-pajama",
+        "title": "Bộ Đồ Ngủ Pijama Họa Tiết Shin Hình Học Vải Lụa Mát Mịn",
+        "price": "145.000đ",
+        "old_price": "220.000đ",
+        "badge": "💖 Fan Shin",
+        "platform": "Shopee",
+        "emoji": "👕",
+        "color": "#FEF9C3",
+        "image_url": "",
+        "url": "https://shopee.vn/search?keyword=bo%20do%20ngu%20pijama%20shin"
+      },
+      {
+        "id": "aff-doraemon-figure",
+        "title": "Bộ 6 Mô Hình Figure Doraemon & Nobita Bảo Bối Thần Kỳ Để Bàn",
+        "price": "135.000đ",
+        "old_price": "210.000đ",
+        "badge": "🎁 Quà tặng",
+        "platform": "Shopee",
+        "emoji": "🤖",
+        "color": "#EDE9FE",
+        "image_url": "",
+        "url": "https://shopee.vn/search?keyword=mo%20hinh%20doraemon%20figure"
+      },
+      {
+        "id": "aff-manga-box",
+        "title": "Truyện Tranh Doraemon / Shin Cậu Bé Bút Chì NXB Kim Đồng Bản Mới",
+        "price": "22.000đ",
+        "old_price": "25.000đ",
+        "badge": "📚 Chính hãng",
+        "platform": "Shopee",
+        "emoji": "📖",
+        "color": "#DCFCE7",
+        "image_url": "",
+        "url": "https://shopee.vn/search?keyword=truyen%20tranh%20doraemon%20kim%20dong"
+      },
+      {
+        "id": "aff-snack-box",
+        "title": "Combo Bánh Gấu Chocobi Shin & Đồ Ăn Vặt Nhật Vừa Ăn Vừa Xem Phim",
+        "price": "65.000đ",
+        "old_price": "95.000đ",
+        "badge": "🍫 Ngon mê ly",
+        "platform": "Shopee",
+        "emoji": "🍪",
+        "color": "#FFEDD5",
+        "image_url": "",
+        "url": "https://shopee.vn/search?keyword=banh%20chocobi%20shin"
+      }
+    ]
+  },
+  "n2t_apps": {
+    "enabled": true,
+    "section_title": "Game & Ứng Dụng Giải Trí Miễn Phí Từ Đội Ngũ N2T Studio",
+    "section_subtitle": "Vừa xem hoạt hình vừa chơi game giải đố 3D nhẹ máy, không lag — sản phẩm chính chủ cùng hệ sinh thái Chị Heo Xinh!",
+    "store_hub_url": "https://n2tvn.com/#catalog",
+    "items": [
+      {
+        "name": "Emoji Pair Connect Puzzle",
+        "tag": "Giải Đố Gia Đình",
+        "desc": "Ghép cặp biểu tượng cảm xúc siêu vui, luyện trí nhớ cực cuốn cho mọi lứa tuổi — chơi offline mượt mà.",
+        "icon": "assets/apps/emoji_pair.png",
+        "url": "https://n2tvn.com/#catalog"
+      },
+      {
+        "name": "Slime Rush 3D: Jelly Squad",
+        "tag": "Hành Động 3D",
+        "desc": "Điều khiển biệt đội Slime dẻo rực rỡ vượt cổng nhân quân và chinh phục 10 trùm đảo khổng lồ.",
+        "icon": "assets/apps/slime_rush.png",
+        "url": "https://n2tvn.com/#catalog"
+      },
+      {
+        "name": "ZenWood 3D: Block Puzzle",
+        "tag": "Xếp Gỗ Thư Giãn",
+        "desc": "Xếp khối gỗ 3D ấm áp, âm thanh thư giãn dễ chịu giúp giải stress sau giờ học và làm việc.",
+        "icon": "assets/apps/zenwood.png",
+        "url": "https://n2tvn.com/#catalog"
+      },
+      {
+        "name": "ChargeGlow: Battery Animation",
+        "tag": "Hiệu Ứng Sạc Pin",
+        "desc": "Hiệu ứng sạc pin Neon 60fps cực chất kèm đồng hồ nhiệt độ & cảnh báo đầy pin bảo vệ máy.",
+        "icon": "assets/apps/chargeglow.png",
+        "url": "https://n2tvn.com/#catalog"
+      }
+    ]
+  },
+  "donate": {
+    "enabled": true,
+    "button_label": "Mời Trà Sữa",
+    "title": "🧋 Mời Chị Heo Xinh 1 Ly Trà Sữa Nhé!",
+    "message": "Mọi đóng góp nhỏ của bạn là nguồn động lực siêu to để đội ngũ Chị Heo Xinh ra đều tập phim Review Shin & Doraemon chất lượng mỗi ngày!",
+    "bank_id": "",
+    "bank_name": "Ngân hàng (cập nhật trong Trang Quản Trị)",
+    "account_no": "",
+    "account_name": "CHI HEO XINH",
+    "default_amount": 30000,
+    "note": "Ung ho Chi Heo Xinh",
+    "momo_phone": "",
+    "contact_email": "admin@chiheoxinh.com"
+  }
+}
