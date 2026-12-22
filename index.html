@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chị Heo Xinh — Thế Giới Hoạt Hình Shin & Doraemon Tập Mới Mỗi Ngày</title>
+  <meta name="description" content="Trang web chính thức chiheoxinh.com tổng hợp đầy đủ tập phim Review Shin - Cậu Bé Bút Chì, Doraemon và hoạt hình hay nhất từ hệ thống kênh YouTube Chị Heo Xinh." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Chị Heo Xinh — Thế Giới Hoạt Hình Shin & Doraemon" />
+  <meta property="og:description" content="Xem nhanh hàng trăm tập Review Shin - Cậu Bé Bút Chì, Doraemon, Tập Tổng Hợp Để Ăn Cơm mới nhất từ toàn bộ hệ thống kênh YouTube Chị Heo Xinh." />
+  <meta property="og:url" content="https://chiheoxinh.com/" />
+  <meta name="theme-color" content="#0EA5E9" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-link" id="brandHomeBtn" title="Về trang chủ Chị Heo Xinh">
+        <img src="favicon.svg" alt="Logo Chị Heo Xinh" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">Chị Heo Xinh</span>
+          <span class="brand-sub">CHIHEOXINH.COM • KHO PHIM HOẠT HÌNH</span>
+        </div>
+      </a>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Tìm tập phim... (VD: Shin 1350, Doraemon Noel, Ăn cơm)"
+          autocomplete="off"
+        />
+        <button type="button" id="searchClearBtn" class="search-clear" title="Xóa tìm kiếm">✕</button>
+      </div>
+
+      <nav class="header-actions" aria-label="Điều hướng nhanh">
+        <button type="button" id="favFilterBtn" class="nav-pill" title="Xem tập đã lưu yêu thích">
+          <span>♥</span>
+          <span class="hide-xs">Yêu thích</span>
+          <span class="count-badge" id="favCountBadge">0</span>
+        </button>
+        <a href="admin.html" class="nav-pill admin-btn" title="Quản lý & thêm tập phim mới">
+          <span>⚙️</span>
+          <span class="hide-xs">Quản lý</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- HERO FEATURED -->
+    <section class="hero-section" aria-label="Tập phim nổi bật">
+      <div class="hero-card" id="heroCard">
+        <div class="hero-left">
+          <div class="hero-badges">
+            <span class="badge-hot">🔥 TẬP MỚI NỔI BẬT</span>
+            <span class="badge-channel-pill" id="heroChannelBadge">Heo Xinh Channel</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">Đang tải thế giới hoạt hình Chị Heo Xinh...</h1>
+          <div class="hero-meta" id="heroMeta">
+            <span>📅 Hôm nay</span>
+            <span>👀 Mới cập nhật</span>
+          </div>
+          <div class="hero-actions">
+            <button type="button" id="heroPlayBtn" class="btn-play-hero">
+              <span>▶</span> Xem Tập Này Ngay
+            </button>
+            <button type="button" id="heroFavBtn" class="btn-glass">
+              <span>♥</span> Lưu Yêu Thích
+            </button>
+          </div>
+          <div class="hero-controls">
+            <button type="button" id="heroPrevBtn" class="hero-arrow" aria-label="Tập nổi bật trước">‹</button>
+            <div id="heroDots" style="display:flex;gap:6px;align-items:center;"></div>
+            <button type="button" id="heroNextBtn" class="hero-arrow" aria-label="Tập nổi bật sau">›</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-thumb-box" id="heroThumbBox">
+            <img id="heroThumbImg" src="" alt="Thumbnail tập nổi bật" />
+            <div class="hero-play-overlay">
+              <div class="play-pulse">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-ribbon">
+        <div class="stats-items">
+          <span class="stats-item">📺 Hệ thống <strong id="statChannels">0</strong> kênh YouTube chính thức</span>
+          <span class="stats-item">🎬 Tổng <strong id="statVideos">0</strong> tập phim sẵn sàng xem</span>
+          <span class="stats-item">✨ Xem trực tiếp YouTube Player — miễn phí & sắc nét</span>
+        </div>
+        <span id="statUpdated">Đang đồng bộ...</span>
+      </div>
+    </section>
+
+    <!-- CONTINUE WATCHING -->
+    <section class="continue-section" id="continueSection">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="emoji-badge">🍿</span>
+          Vừa Xem Gần Đây
+        </h2>
+        <button type="button" id="clearHistoryBtn" class="nav-pill" style="font-size:0.78rem;padding:6px 12px;">Xóa lịch sử</button>
+      </div>
+      <div class="continue-row" id="continueRow"></div>
+    </section>
+
+    <!-- CHANNELS STRIP -->
+    <section class="section-block" aria-label="Hệ thống kênh YouTube">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="emoji-badge">🌈</span>
+          Hệ Thống Kênh YouTube Chị Heo Xinh
+        </h2>
+      </div>
+      <div class="channels-strip" id="channelsStrip"></div>
+
+      <div class="active-channel-banner" id="activeChannelBanner">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <img id="bannerChAvatar" src="" alt="" class="channel-avatar" style="width:54px;height:54px;" />
+          <div>
+            <div style="font-family:'Baloo 2',sans-serif;font-size:1.25rem;font-weight:800;" id="bannerChTitle"></div>
+            <div style="font-size:0.86rem;color:#475569;font-weight:600;" id="bannerChMeta"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <a id="bannerChSubLink" href="#" target="_blank" rel="noopener" class="btn-youtube-sub">
+            ▶ Đăng Ký Kênh Trên YouTube
+          </a>
+          <button type="button" id="bannerResetChBtn" class="nav-pill">Xem tất cả kênh</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG & FILTERS -->
+    <section class="section-block" id="episodesSection" aria-label="Danh sách tập phim">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="emoji-badge">🎬</span>
+          <span id="gridHeading">Tất Cả Tập Phim Mới Nhất</span>
+        </h2>
+        <span id="resultCountText" style="font-size:0.88rem;font-weight:700;color:#64748B;"></span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="cat-pills" id="categoryPills"></div>
+        <div class="sort-group">
+          <label for="sortSelect" style="font-size:0.84rem;font-weight:700;color:#64748B;">Sắp xếp:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="newest">Mới đăng nhất</option>
+            <option value="popular">Xem nhiều nhất</option>
+            <option value="oldest">Cũ nhất trước</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="video-grid" id="videoGrid"></div>
+
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div style="font-size:2.6rem;">🐷🔍</div>
+        <h3>Không tìm thấy tập phim phù hợp!</h3>
+        <p>Thử gõ từ khóa ngắn hơn (như <strong>Shin</strong>, <strong>Doraemon</strong>, <strong>1350</strong>) hoặc đặt lại bộ lọc nhé.</p>
+        <button type="button" id="resetAllFiltersBtn" class="btn-load-more" style="margin-top:16px;padding:10px 24px;">Xem Lại Tất Cả Tập</button>
+      </div>
+
+      <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+        <button type="button" id="loadMoreBtn" class="btn-load-more">
+          ✨ Xem Thêm Tập Phim Khác
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- THEATER WATCH MODAL -->
+  <div class="modal-backdrop" id="theaterModal" role="dialog" aria-modal="true" aria-labelledby="theaterTitle">
+    <div class="theater-dialog">
+      <div class="theater-main">
+        <div class="player-stage" id="playerStage"></div>
+        <div class="theater-details">
+          <h2 class="theater-title" id="theaterTitle"></h2>
+          <div class="theater-meta-bar">
+            <div class="theater-channel-box">
+              <div id="theaterChAvatarWrap"></div>
+              <div>
+                <div style="font-weight:800;font-size:0.95rem;" id="theaterChName"></div>
+                <div style="font-size:0.78rem;color:#64748B;font-weight:600;" id="theaterStats"></div>
+              </div>
+            </div>
+            <div class="theater-toolbar">
+              <button type="button" id="modalPrevBtn" class="tool-btn">⏮ Tập trước</button>
+              <button type="button" id="modalNextBtn" class="tool-btn">⏭ Tập tiếp</button>
+              <button type="button" id="modalFavBtn" class="tool-btn">♥ Yêu thích</button>
+              <button type="button" id="modalDimBtn" class="tool-btn">🌙 Tắt đèn</button>
+              <button type="button" id="modalShareBtn" class="tool-btn">🔗 Copy link</button>
+              <a id="modalYtLink" href="#" target="_blank" rel="noopener" class="tool-btn yt-link">▶ Mở YouTube</a>
+            </div>
+          </div>
+          <p id="theaterDesc" style="font-size:0.86rem;color:#64748B;white-space:pre-line;"></p>
+        </div>
+      </div>
+
+      <aside class="theater-sidebar">
+        <div class="sidebar-head">
+          <span>🍿 Tập Gợi Ý Tiếp Theo</span>
+          <button type="button" id="closeModalBtn" class="close-modal-btn" title="Đóng rạp phim (ESC)">✕</button>
+        </div>
+        <div class="upnext-list" id="upnextList"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">🐷 Chị Heo Xinh — chiheoxinh.com</div>
+          <p class="footer-desc">
+            Ngôi nhà chung tổng hợp tất cả tập phim Review Shin - Cậu Bé Bút Chì, Doraemon và hoạt hình vui nhộn từ hệ thống kênh YouTube Chị Heo Xinh. Mọi video đều phát trực tiếp từ YouTube chính thức.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Kết Nối Cộng Đồng</h3>
+          <div class="social-links" id="footerSocials">
+            <a href="https://www.youtube.com/@ChiHeoXinh" target="_blank" rel="noopener" class="social-pill">▶ YouTube Chính</a>
+            <a href="https://www.facebook.com/ChiHeoXinh.Huyen" target="_blank" rel="noopener" class="social-pill">📘 Fanpage</a>
+            <a href="https://www.tiktok.com/@chiheoxinhreview" target="_blank" rel="noopener" class="social-pill">🎵 TikTok</a>
+            <a href="https://www.instagram.com/doraemon.tuhu/" target="_blank" rel="noopener" class="social-pill">📸 Instagram</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-heading">Liên Hệ & Bản Quyền</h3>
+          <p style="font-size:0.86rem;color:#CBD5E1;margin-bottom:8px;">
+            Email liên hệ: <a href="mailto:admin@chiheoxinh.com" style="color:#FACC15;font-weight:700;">admin@chiheoxinh.com</a>
+          </p>
+          <p style="font-size:0.8rem;color:#94A3B8;">
+            Video nhúng theo chuẩn YouTube IFrame Embed chính thức nhằm hỗ trợ khán giả tìm tập nhanh hơn và tăng lượt xem trực tiếp cho kênh.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 chiheoxinh.com — Hệ Thống Kênh Hoạt Hình Chị Heo Xinh.</span>
+        <a href="admin.html" style="color:#FACC15;font-weight:700;">⚙️ Trang Quản Trị Kênh & Tập Phim</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

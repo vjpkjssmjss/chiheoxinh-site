@@ -1,0 +1,114 @@
+{
+  "site": {
+    "name": "Chị Heo Xinh",
+    "domain": "chiheoxinh.com",
+    "tagline": "Thế Giới Hoạt Hình Shin & Doraemon Tập Mới Mỗi Ngày",
+    "description": "Trang web chính thức tổng hợp tất cả tập phim Review Shin - Cậu Bé Bút Chì, Doraemon và hoạt hình hay nhất từ hệ thống kênh YouTube Chị Heo Xinh.",
+    "email": "admin@chiheoxinh.com",
+    "socials": {
+      "facebook": "https://www.facebook.com/ChiHeoXinh.Huyen",
+      "tiktok": "https://www.tiktok.com/@chiheoxinhreview",
+      "instagram": "https://www.instagram.com/doraemon.tuhu/",
+      "youtube": "https://www.youtube.com/@ChiHeoXinh"
+    }
+  },
+  "channels": [
+    {
+      "channel_id": "UCDBvYAvWPl6gEq5rz9UU9Rw",
+      "handle": "@ChiHeoXinh",
+      "title": "Heo Xinh Channel",
+      "short_name": "Heo Xinh Channel",
+      "category": "Doraemon",
+      "badge_color": "#FF5C8D",
+      "featured": true,
+      "enabled": true,
+      "subscriber_text": "411K+",
+      "avatar_url": "assets/avatars/UCDBvYAvWPl6gEq5rz9UU9Rw.jpg"
+    },
+    {
+      "channel_id": "UC8EmrISduXAWHQbZYCe7Vbw",
+      "handle": "@chiheoxinhdoraemon",
+      "title": "Heo Xinh Review Doraemon",
+      "short_name": "Review Doraemon",
+      "category": "Doraemon",
+      "badge_color": "#0EA5E9",
+      "featured": true,
+      "enabled": true,
+      "subscriber_text": "124K+",
+      "avatar_url": "assets/avatars/UC8EmrISduXAWHQbZYCe7Vbw.jpg"
+    },
+    {
+      "channel_id": "UCjluQyxiYtk6-HczrhBGKWg",
+      "handle": "@HuyenXemShin",
+      "title": "Huyền Shin",
+      "short_name": "Huyền Shin",
+      "category": "Shin Bút Chì",
+      "badge_color": "#F97316",
+      "featured": true,
+      "enabled": true,
+      "subscriber_text": "1.26K+",
+      "avatar_url": "assets/avatars/UCjluQyxiYtk6-HczrhBGKWg.jpg"
+    },
+    {
+      "channel_id": "UC5Pxq3_lWjmGMBysWfjO-1g",
+      "handle": "@ChuHeoXinh",
+      "title": "Chú Heo Xinh",
+      "short_name": "Chú Heo Xinh",
+      "category": "Shin Bút Chì",
+      "badge_color": "#EF4444",
+      "featured": true,
+      "enabled": true,
+      "subscriber_text": "1.11K+",
+      "avatar_url": "assets/avatars/UC5Pxq3_lWjmGMBysWfjO-1g.jpg"
+    },
+    {
+      "channel_id": "UCVrFInRXaLyJ0QVhggZfPpg",
+      "handle": "@HuyenDoraemon",
+      "title": "Huyền Mon",
+      "short_name": "Huyền Mon",
+      "category": "Doraemon",
+      "badge_color": "#3B82F6",
+      "featured": true,
+      "enabled": true,
+      "subscriber_text": "730+",
+      "avatar_url": "assets/avatars/UCVrFInRXaLyJ0QVhggZfPpg.jpg"
+    },
+    {
+      "channel_id": "UC0Jr9qVz2ffXwJAX7L4E2ZQ",
+      "handle": "@huyenmonxemshin",
+      "title": "HUYỀN MON (Xem Shin)",
+      "short_name": "Huyền Mon Shin",
+      "category": "Shin Bút Chì",
+      "badge_color": "#10B981",
+      "featured": true,
+      "enabled": true,
+      "subscriber_text": "359+",
+      "avatar_url": "assets/avatars/UC0Jr9qVz2ffXwJAX7L4E2ZQ.jpg"
+    },
+    {
+      "channel_id": "UCP0h9p5WdMUvqbQrRiqVHNA",
+      "handle": "@Chon1BaoBoi",
+      "title": "Chọn 1 Bảo Bối",
+      "short_name": "Chọn 1 Bảo Bối",
+      "category": "Shorts",
+      "badge_color": "#8B5CF6",
+      "featured": false,
+      "enabled": true,
+      "subscriber_text": "Mới",
+      "avatar_url": ""
+    },
+    {
+      "channel_id": "UCPcwgLoE6-oxmzDveRCe1VA",
+      "handle": "@Minh-Linh-Anime",
+      "title": "Minh & Linh",
+      "short_name": "Minh & Linh",
+      "category": "Anime Khác",
+      "badge_color": "#EC4899",
+      "featured": false,
+      "enabled": true,
+      "subscriber_text": "1K+",
+      "avatar_url": "assets/avatars/UCPcwgLoE6-oxmzDveRCe1VA.jpg"
+    }
+  ],
+  "manual_videos": []
+}

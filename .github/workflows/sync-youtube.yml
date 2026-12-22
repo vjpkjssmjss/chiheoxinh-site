@@ -1,0 +1,37 @@
+name: Đồng bộ tập phim YouTube tự động cho chiheoxinh.com
+
+on:
+  schedule:
+    # Tự động đồng bộ mỗi 6 tiếng một lần (00:15, 06:15, 12:15, 18:15 UTC)
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tải mã nguồn kho
+        uses: actions/checkout@v4
+
+      - name: Cài đặt Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Đồng bộ video mới từ các kênh YouTube
+        run: python3 scripts/sync_youtube.py
+
+      - name: Lưu và đẩy tập mới lên chiheoxinh.com
+        run: |
+          git config user.name "ChiHeoXinh Auto Sync"
+          git config user.email "admin@chiheoxinh.com"
+          git add data/catalog.json sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: Tự động cập nhật tập phim YouTube mới"
+            git push
+          else
+            echo "Chưa có tập phim mới nào."
+          fi
