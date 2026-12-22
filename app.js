@@ -937,10 +937,17 @@
     });
     $('modalShareBtn').addEventListener('click', async () => {
       if (!state.currentVideo) return;
-      const shareUrl = `${window.location.origin}${window.location.pathname}#watch=${state.currentVideo.video_id}`;
+      const vid = state.currentVideo.video_id;
+      const idx = (state.catalog?.videos || []).findIndex((x) => x.video_id === vid);
+      const baseOrigin = window.location.hostname.includes('chiheoxinh.com')
+        ? 'https://chiheoxinh.com'
+        : window.location.origin;
+      const shareUrl = idx >= 0 && idx < 150
+        ? `${baseOrigin}/tap/${vid}.html`
+        : `${baseOrigin}/#watch=${vid}`;
       try {
         await navigator.clipboard.writeText(shareUrl);
-        showToast('🔗 Đã sao chép link tập phim để chia sẻ!');
+        showToast('🔗 Đã copy link chia sẻ Facebook/Zalo (có sẵn ảnh tập phim)!');
       } catch {
         showToast('Link tập: ' + shareUrl);
       }

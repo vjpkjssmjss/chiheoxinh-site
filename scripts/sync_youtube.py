@@ -10,6 +10,7 @@ Chạy được cả trên máy tính Windows lẫn GitHub Actions tự động 
 
 import argparse
 import datetime
+import html as html_lib
 import json
 import os
 import re
@@ -25,6 +26,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 AVATARS_DIR = ROOT_DIR / "assets" / "avatars"
+TAP_DIR = ROOT_DIR / "tap"
 CHANNELS_FILE = DATA_DIR / "channels.json"
 CATALOG_FILE = DATA_DIR / "catalog.json"
 SITEMAP_FILE = ROOT_DIR / "sitemap.xml"
@@ -283,6 +285,66 @@ def build_sitemap(domain: str, updated_iso: str, videos: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def generate_share_pages(domain: str, videos: list[dict], channel_map: dict, limit: int = 150) -> int:
+    """Tự động sinh trang chia sẻ riêng tap/<VIDEO_ID>.html có thẻ Open Graph chuẩn Facebook/Zalo."""
+    TAP_DIR.mkdir(parents=True, exist_ok=True)
+    generated = 0
+    for v in videos[:limit]:
+        vid = v.get("video_id", "")
+        if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+            continue
+        title = html_lib.escape(v.get("title") or "Tập phim Chị Heo Xinh")
+        ch = channel_map.get(v.get("channel_id", ""), {})
+        ch_name = html_lib.escape(ch.get("title") or "Chị Heo Xinh")
+        cats = ", ".join(v.get("categories") or ["Hoạt hình"])
+        desc_raw = f"Xem ngay {v.get('title', '')} ({cats}) từ kênh {ch.get('title', 'Chị Heo Xinh')} — Miễn phí Full HD tại {domain}!"
+        desc = html_lib.escape(desc_raw[:220])
+        page_url = f"https://{domain}/tap/{vid}.html"
+        thumb_url = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+        page_html = f"""<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} — Chị Heo Xinh</title>
+  <meta name="description" content="{desc}" />
+  <meta property="og:type" content="video.other" />
+  <meta property="og:site_name" content="Chị Heo Xinh — {domain}" />
+  <meta property="og:title" content="{title}" />
+  <meta property="og:description" content="{desc}" />
+  <meta property="og:url" content="{page_url}" />
+  <meta property="og:image" content="{thumb_url}" />
+  <meta property="og:image:width" content="480" />
+  <meta property="og:image:height" content="360" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{title}" />
+  <meta name="twitter:description" content="{desc}" />
+  <meta name="twitter:image" content="{thumb_url}" />
+  <link rel="canonical" href="{page_url}" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script>window.location.replace("../#watch={vid}");</script>
+  <style>
+    body{{margin:0;font-family:system-ui,sans-serif;background:#DFF4FF;color:#1E293B;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;text-align:center}}
+    .box{{background:#fff;border-radius:22px;padding:24px;max-width:520px;box-shadow:0 16px 36px rgba(14,165,233,.2)}}
+    img{{width:100%;border-radius:14px;margin-bottom:14px}}
+    a{{display:inline-block;padding:12px 24px;border-radius:99px;background:#FACC15;color:#1E293B;font-weight:800;text-decoration:none}}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <img src="{thumb_url}" alt="{title}" />
+    <h1 style="font-size:1.15rem;margin:0 0 8px;">{title}</h1>
+    <p style="font-size:0.88rem;color:#64748B;margin:0 0 16px;">Kênh: {ch_name} • Đang mở rạp phim Chị Heo Xinh...</p>
+    <a href="../#watch={vid}">▶ Bấm vào đây để xem ngay</a>
+  </div>
+</body>
+</html>
+"""
+        (TAP_DIR / f"{vid}.html").write_text(page_html, encoding="utf-8")
+        generated += 1
+    return generated
+
+
 def main():
     parser = argparse.ArgumentParser(description="Đồng bộ video YouTube cho chiheoxinh.com")
     parser.add_argument("--seed-db", action="store_true", help="Nhập thêm kho tập lịch sử từ tracker_data.db (nếu có)")
@@ -448,10 +510,12 @@ def main():
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     CATALOG_FILE.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    SITEMAP_FILE.write_text(build_sitemap(config["site"].get("domain", "chiheoxinh.com"), now_iso, all_videos), encoding="utf-8")
+    domain = config["site"].get("domain", "chiheoxinh.com")
+    SITEMAP_FILE.write_text(build_sitemap(domain, now_iso, all_videos), encoding="utf-8")
+    share_count = generate_share_pages(domain, all_videos, channel_map, limit=150)
 
     print(f"\n[DONE] Đã xuất {len(all_videos)} tập phim từ {len(out_channels)} kênh -> {CATALOG_FILE}")
-    print(f"       RSS mới quét: {rss_total} tập | Thời gian: {now_iso}")
+    print(f"       RSS mới quét: {rss_total} tập | Trang chia sẻ Facebook /tap/: {share_count} | Thời gian: {now_iso}")
 
 
 if __name__ == "__main__":

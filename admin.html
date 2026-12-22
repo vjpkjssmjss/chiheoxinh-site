@@ -64,7 +64,16 @@
     .mini-act { padding: 5px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 800; margin-right: 4px; }
     .mini-star { background: #FEF9C3; color: #A16207; }
     .mini-star.on { background: #FACC15; color: #713F12; }
+    .mini-fb { background: #DBEAFE; color: #1D4ED8; }
     .mini-del { background: #FEE2E2; color: #B91C1C; }
+    .fb-modal-box {
+      width: 100%; max-width: 680px; background: #FFFFFF; border-radius: 24px;
+      border: 3px solid #60A5FA; padding: 24px; box-shadow: 0 24px 54px rgba(0,0,0,0.35);
+      position: relative; max-height: 92vh; overflow-y: auto;
+    }
+    .fb-style-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .fb-style-btn { padding: 7px 13px; border-radius: 99px; background: #F1F5F9; color: #334155; font-size: 0.8rem; font-weight: 800; }
+    .fb-style-btn.active { background: #1877F2; color: #FFFFFF; }
     .pill-checks { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill-checks label {
       display: inline-flex; align-items: center; gap: 5px; background: #F1F5F9;
@@ -332,6 +341,37 @@
     </section>
   </main>
 
+  <!-- FACEBOOK POST GENERATOR MODAL -->
+  <div class="modal-backdrop" id="fbModal" role="dialog" aria-modal="true">
+    <div class="fb-modal-box">
+      <button type="button" id="closeFbModalBtn" class="close-modal-btn" style="position:absolute;top:14px;right:14px;">✕</button>
+      <h2 style="font-size:1.35rem;color:#1D4ED8;margin-bottom:6px;padding-right:36px;">📘 Tạo Bài Đăng Facebook Kéo Traffic (Chống Bóp Reach)</h2>
+      <p style="font-size:0.82rem;color:#64748B;margin-bottom:12px;">
+        <strong>Quy tắc vàng:</strong> Đăng <strong>Ô 1 (Caption sạch 0% link)</strong> trước → chờ 1–2 phút rồi dán <strong>Ô 2 vào Bình luận đầu tiên và bấm Ghim</strong>!
+      </p>
+      <div class="fb-style-pills" id="fbStylePills">
+        <button type="button" class="fb-style-btn active" data-style="ancom">🍱 Giờ Ăn Cơm</button>
+        <button type="button" class="fb-style-btn" data-style="reels">🎬 Reels Cắt Cao Trào</button>
+        <button type="button" class="fb-style-btn" data-style="poll">💬 Đố Vui / Bình Luận</button>
+      </div>
+      <div class="field">
+        <label for="fbCaptionOut">1️⃣ CAPTION BÀI ĐĂNG / REELS (Sạch 100% không link để giữ tương tác cao)</label>
+        <textarea id="fbCaptionOut" rows="5"></textarea>
+        <div class="btn-row" style="margin-top:6px;">
+          <button type="button" id="btnCopyFbCaption" class="btn-sky" style="background:#1877F2;">📋 Copy Caption Bài Đăng</button>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px;">
+        <label for="fbCommentOut">2️⃣ BÌNH LUẬN ĐẦU TIÊN ĐỂ GHIM (Link tập có sẵn ảnh Thumbnail + Quà Shopee Affiliate)</label>
+        <textarea id="fbCommentOut" rows="5"></textarea>
+        <div class="btn-row" style="margin-top:6px;">
+          <button type="button" id="btnCopyFbComment" class="btn-primary">📋 Copy Bình Luận Ghim</button>
+          <button type="button" id="btnShuffleFbAff" class="btn-ghost">🎲 Đổi Quà Shopee Khác</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -473,6 +513,7 @@
                 <td><span class="card-ch-tag" style="background:${esc(ch.badge_color || '#0EA5E9')}">${esc(ch.short_name || ch.title || '')}</span></td>
                 <td>${esc((v.categories || []).join(', '))}</td>
                 <td style="white-space:nowrap;">
+                  <button type="button" class="mini-act mini-fb" data-fb="${esc(v.video_id)}">📘 Bài FB</button>
                   <button type="button" class="mini-act mini-star ${v.featured ? 'on' : ''}" data-star="${esc(v.video_id)}">${v.featured ? '★ Bỏ ghim' : '☆ Ghim Hero'}</button>
                   <button type="button" class="mini-act mini-del" data-del="${esc(v.video_id)}">Xóa</button>
                 </td>
@@ -480,6 +521,10 @@
             `;
           })
           .join('');
+
+        $('admVideoTbody').querySelectorAll('[data-fb]').forEach((b) => {
+          b.addEventListener('click', () => openFbPostModal(b.dataset.fb));
+        });
 
         $('admVideoTbody').querySelectorAll('[data-star]').forEach((b) => {
           b.addEventListener('click', () => {
@@ -723,6 +768,81 @@
         } catch (err) {
           toast('❌ Lỗi xuất bản: ' + err.message);
         }
+      });
+
+      // ==================== FACEBOOK POST GENERATOR ====================
+      let fbActiveVideo = null;
+      let fbStyle = 'ancom';
+      let fbAffIdx = 0;
+
+      function openFbPostModal(vid) {
+        const v = (catalog?.videos || []).find((x) => x.video_id === vid);
+        if (!v) return;
+        fbActiveVideo = v;
+        fbAffIdx = Math.floor(Math.random() * Math.max(1, (monetCfg?.affiliate?.items || []).length));
+        buildFbTexts();
+        $('fbModal').classList.add('open');
+      }
+
+      function buildFbTexts() {
+        if (!fbActiveVideo) return;
+        const v = fbActiveVideo;
+        const idx = (catalog?.videos || []).findIndex((x) => x.video_id === v.video_id);
+        const shareLink = idx >= 0 && idx < 150
+          ? `https://chiheoxinh.com/tap/${v.video_id}.html`
+          : `https://chiheoxinh.com/#watch=${v.video_id}`;
+        const isDora = (v.categories || []).includes('Doraemon');
+        const tags = isDora
+          ? '#ChiHeoXinh #Doraemon #MeoU #ReviewPhim #HoatHinhTuoiTho'
+          : '#ChiHeoXinh #ShinCauBeButChi #ShinAnCom #ReviewPhim #HoatHinhHaiHuoc';
+
+        let caption = '';
+        if (fbStyle === 'reels') {
+          caption = `😂 Đoạn kết tập này cười xỉu luôn cả nhà ơi!\n🎬 ${v.title}\n\n👉 Xem bản FULL HD siêu nét trọn tập ở bình luận đầu tiên nha (hoặc tìm chiheoxinh.com)!\n\n${tags}`;
+        } else if (fbStyle === 'poll') {
+          caption = `🤔 Cả nhà chấm tập này mấy điểm trên 10?\n🎬 ${v.title}\n\nAi hay vừa ăn cơm vừa cày hoạt hình điểm danh bên dưới bình luận nha! Bản Full HD mình để sẵn dưới bình luận đầu tiên 👇\n\n${tags}`;
+        } else {
+          caption = `🍱 Bữa cơm hôm nay xem gì? Lên ngay tập siêu cuốn cho cả nhà nè!\n🎬 ${v.title}\n\n✨ Xem bản Full HD không phải tìm rải rác ở bình luận đầu tiên nha cả nhà!\n\n${tags}`;
+        }
+        $('fbCaptionOut').value = caption;
+
+        const affItems = monetCfg?.affiliate?.items || [];
+        const aff = affItems.length ? affItems[fbAffIdx % affItems.length] : null;
+        let comment = `🎬 Xem bản FULL HD tập này ngay tại đây (miễn phí, cập nhật đủ 8 kênh):\n👉 ${shareLink}\n\n📺 Kho trọn bộ 550+ tập Shin & Doraemon: https://chiheoxinh.com/`;
+        if (aff) {
+          comment += `\n\n🎁 Gợi ý quà siêu cưng cho fan (${aff.price}): ${aff.title}\n🛒 Đặt Shopee chính hãng: ${aff.url}`;
+        }
+        $('fbCommentOut').value = comment;
+      }
+
+      $('fbStylePills').querySelectorAll('.fb-style-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('fbStylePills').querySelectorAll('.fb-style-btn').forEach((x) => x.classList.remove('active'));
+          btn.classList.add('active');
+          fbStyle = btn.dataset.style;
+          buildFbTexts();
+        });
+      });
+
+      $('btnShuffleFbAff').addEventListener('click', () => {
+        fbAffIdx += 1;
+        buildFbTexts();
+        toast('🎲 Đã đổi sang món quà Shopee Affiliate khác!');
+      });
+
+      $('btnCopyFbCaption').addEventListener('click', async () => {
+        await navigator.clipboard.writeText($('fbCaptionOut').value);
+        toast('📋 Đã copy Caption sạch (0% link) để đăng Facebook!');
+      });
+
+      $('btnCopyFbComment').addEventListener('click', async () => {
+        await navigator.clipboard.writeText($('fbCommentOut').value);
+        toast('📋 Đã copy Bình luận ghim (kèm link tập + Shopee)!');
+      });
+
+      $('closeFbModalBtn').addEventListener('click', () => $('fbModal').classList.remove('open'));
+      $('fbModal').addEventListener('click', (e) => {
+        if (e.target === $('fbModal')) $('fbModal').classList.remove('open');
       });
 
       loadData();

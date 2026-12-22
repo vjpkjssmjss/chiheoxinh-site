@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name "ChiHeoXinh Auto Sync"
           git config user.email "admin@chiheoxinh.com"
-          git add data/catalog.json sitemap.xml
+          git add data/catalog.json sitemap.xml tap/
           if ! git diff --cached --quiet; then
             git commit -m "chore: Tự động cập nhật tập phim YouTube mới"
             git push
