@@ -37,6 +37,17 @@
   // DOM helpers
   const $ = (id) => document.getElementById(id);
 
+  // Google Analytics 4 event helper (G-DVMBMGGS4Q)
+  function trackEvent(eventName, params = {}) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params);
+      }
+    } catch {
+      // ignore analytics errors
+    }
+  }
+
   function loadJson(key, fallback) {
     try {
       const raw = localStorage.getItem(key);
@@ -222,7 +233,7 @@
                 <span class="aff-price">${escapeHtml(item.price || 'Xem giá')}</span>
                 ${item.old_price ? `<span class="aff-old-price">${escapeHtml(item.old_price)}</span>` : ''}
               </div>
-              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener sponsored nofollow" class="btn-shopee">
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener sponsored nofollow" class="btn-shopee" data-aff-id="${escapeHtml(item.id || '')}" data-aff-title="${escapeHtml(item.title || '')}" data-aff-price="${escapeHtml(item.price || '')}">
                 🛒 Mua Trên ${escapeHtml(item.platform || 'Shopee')}
               </a>
             </div>
@@ -230,6 +241,17 @@
         `;
       })
       .join('');
+
+    $('affiliateGrid').querySelectorAll('a.btn-shopee').forEach((link) => {
+      link.addEventListener('click', () => {
+        trackEvent('click_shopee_affiliate', {
+          product_id: link.dataset.affId,
+          product_title: link.dataset.affTitle,
+          price: link.dataset.affPrice,
+          placement: 'home_shelf',
+        });
+      });
+    });
   }
 
   function renderHomeBlog() {
@@ -281,11 +303,20 @@
             </div>
           </div>
           <p class="n2t-app-desc">${escapeHtml(app.desc || '')}</p>
-          <a href="${escapeHtml(app.url || apps.store_hub_url)}" target="_blank" rel="noopener" class="btn-app-get">📲 Xem & Tải Miễn Phí</a>
+          <a href="${escapeHtml(app.url || apps.store_hub_url)}" target="_blank" rel="noopener" class="btn-app-get" data-app-name="${escapeHtml(app.name || '')}" data-app-tag="${escapeHtml(app.tag || '')}">📲 Xem & Tải Miễn Phí</a>
         </article>
       `
       )
       .join('');
+
+    $('n2tAppsGrid').querySelectorAll('a.btn-app-get').forEach((link) => {
+      link.addEventListener('click', () => {
+        trackEvent('click_n2t_app', {
+          app_name: link.dataset.appName,
+          app_tag: link.dataset.appTag,
+        });
+      });
+    });
   }
 
   function setupDonateModal() {
@@ -308,6 +339,7 @@
       infoEl.innerHTML = `${escapeHtml(d.bank_name || d.bank_id)} • STK: <span style="color:#EE4D2D;">${escapeHtml(d.account_no)}</span><br/>Chủ TK: ${escapeHtml(d.account_name || '')}${d.momo_phone ? `<br/>MoMo: ${escapeHtml(d.momo_phone)}` : ''}`;
       copyBtn.style.display = 'inline-flex';
       copyBtn.onclick = async () => {
+        trackEvent('click_donate', { source: 'copy_bank_account' });
         try {
           await navigator.clipboard.writeText(d.account_no);
           showToast('📋 Đã sao chép số tài khoản ủng hộ!');
@@ -447,6 +479,11 @@
         state.selectedChannel = btn.dataset.cid;
         state.onlyFavs = false;
         $('favFilterBtn').classList.remove('active');
+        const ch = state.channelMap[state.selectedChannel];
+        trackEvent('select_channel', {
+          channel_id: state.selectedChannel,
+          channel_name: ch?.title || 'ALL',
+        });
         renderChannelsStrip();
         updateActiveChannelBanner();
         applyFilters(true);
@@ -505,6 +542,7 @@
     wrap.querySelectorAll('.cat-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.selectedCategory = btn.dataset.cat;
+        trackEvent('select_category', { category: state.selectedCategory });
         applyFilters(true);
       });
     });
@@ -722,6 +760,12 @@
     }
 
     const ch = state.channelMap[v.channel_id] || {};
+    trackEvent('watch_episode', {
+      video_id: v.video_id,
+      episode_title: (v.title || '').slice(0, 95),
+      channel_name: ch.title || 'Chị Heo Xinh',
+      category: (v.categories || [])[0] || 'Hoạt hình',
+    });
     $('playerStage').innerHTML = `
       <iframe
         src="https://www.youtube.com/embed/${encodeURIComponent(v.video_id)}?autoplay=1&rel=0&modestbranding=1"
@@ -763,13 +807,27 @@
         </div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
-        <a href="${escapeHtml(pick.url)}" target="_blank" rel="noopener sponsored nofollow" class="btn-shopee">🛒 Xem Shopee</a>
+        <a href="${escapeHtml(pick.url)}" target="_blank" rel="noopener sponsored nofollow" class="btn-shopee" id="modalShopeeLink">🛒 Xem Shopee</a>
         <button type="button" id="modalInlineDonateBtn" class="tool-btn" style="background:#FFEDD5;color:#9A3412;">🧋 Mời trà sữa</button>
       </div>
     `;
+    const modalShopee = $('modalShopeeLink');
+    if (modalShopee) {
+      modalShopee.addEventListener('click', () => {
+        trackEvent('click_shopee_affiliate', {
+          product_id: pick.id || '',
+          product_title: pick.title || '',
+          price: pick.price || '',
+          placement: 'theater_modal',
+        });
+      });
+    }
     const inlineDonate = $('modalInlineDonateBtn');
     if (inlineDonate) {
-      inlineDonate.addEventListener('click', () => $('donateModal').classList.add('open'));
+      inlineDonate.addEventListener('click', () => {
+        trackEvent('click_donate', { source: 'theater_modal' });
+        $('donateModal').classList.add('open');
+      });
     }
   }
 
@@ -843,10 +901,21 @@
     const searchInput = $('searchInput');
     const clearBtn = $('searchClearBtn');
 
+    let searchTrackTimer = null;
     searchInput.addEventListener('input', () => {
       state.searchQuery = searchInput.value;
       clearBtn.classList.toggle('show', Boolean(state.searchQuery));
       applyFilters(true);
+      clearTimeout(searchTrackTimer);
+      const trimmed = state.searchQuery.trim();
+      if (trimmed.length >= 2) {
+        searchTrackTimer = setTimeout(() => {
+          trackEvent('search_episode', {
+            search_term: trimmed.slice(0, 80),
+            results_count: state.filteredVideos.length,
+          });
+        }, 1200);
+      }
     });
 
     clearBtn.addEventListener('click', () => {
@@ -963,8 +1032,24 @@
       }
     });
 
+    const subLink = $('bannerChSubLink');
+    if (subLink) {
+      subLink.addEventListener('click', () => {
+        const ch = state.channelMap[state.selectedChannel] || {};
+        trackEvent('click_youtube_sub', {
+          channel_id: state.selectedChannel,
+          channel_name: ch.title || 'Chị Heo Xinh',
+        });
+      });
+    }
+
     const openDonate = $('openDonateBtn');
-    if (openDonate) openDonate.addEventListener('click', () => $('donateModal').classList.add('open'));
+    if (openDonate) {
+      openDonate.addEventListener('click', () => {
+        trackEvent('click_donate', { source: 'header_btn' });
+        $('donateModal').classList.add('open');
+      });
+    }
     const closeDonate = $('closeDonateBtn');
     if (closeDonate) closeDonate.addEventListener('click', () => $('donateModal').classList.remove('open'));
     const donateModal = $('donateModal');

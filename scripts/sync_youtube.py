@@ -322,7 +322,12 @@ def generate_share_pages(domain: str, videos: list[dict], channel_map: dict, lim
   <meta name="twitter:image" content="{thumb_url}" />
   <link rel="canonical" href="{page_url}" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <script>window.location.replace("../#watch={vid}");</script>
+  <script>
+    (function(){{
+      var q = window.location.search || "";
+      window.location.replace("../" + q + "#watch={vid}");
+    }})();
+  </script>
   <style>
     body{{margin:0;font-family:system-ui,sans-serif;background:#DFF4FF;color:#1E293B;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;text-align:center}}
     .box{{background:#fff;border-radius:22px;padding:24px;max-width:520px;box-shadow:0 16px 36px rgba(14,165,233,.2)}}
